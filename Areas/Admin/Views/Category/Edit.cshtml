@@ -1,0 +1,147 @@
+@model EditCategoryViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/Admin/Category/edit.css" />
+}
+
+<div class="edit-header">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h1 class="edit-title">
+                <i class="fas fa-edit"></i>
+                Chỉnh sửa danh mục: @Model.Name
+            </h1>
+            <p class="edit-subtitle">Cập nhật thông tin danh mục</p>
+        </div>
+        <div class="header-actions">
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn-header">
+                <i class="fas fa-info-circle"></i>
+                Xem chi tiết
+            </a>
+            <a asp-action="Index" class="btn-header">
+                <i class="fas fa-arrow-left"></i>
+                Quay lại danh sách
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="form-card">
+            <!-- Category Preview -->
+            <div class="category-preview">
+                <div class="preview-icon">
+                    <i class="fas fa-tag"></i>
+                </div>
+                <div class="preview-name" id="previewName">@Model.Name</div>
+                <div class="preview-description" id="previewDescription">@(Model.Description ?? "Mô tả danh mục")</div>
+            </div>
+
+            <h5 class="form-section-title">
+                <i class="fas fa-folder-open"></i>
+                Thông tin danh mục
+            </h5>
+
+            <form asp-action="Edit" method="post" id="editCategoryForm">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group">
+                    <label asp-for="Name" class="form-label">
+                        <i class="fas fa-tag"></i>
+                        Tên danh mục<span class="required">*</span>
+                    </label>
+                    <input asp-for="Name" class="form-control" placeholder="Nhập tên danh mục"
+                        oninput="updatePreview()" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description" class="form-label">
+                        <i class="fas fa-align-left"></i>
+                        Mô tả
+                    </label>
+                    <textarea asp-for="Description" class="form-control" rows="4"
+                        placeholder="Nhập mô tả cho danh mục (tùy chọn)" oninput="updatePreview()"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save me-2"></i>Cập nhật danh mục
+                    </button>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn-cancel">
+                        <i class="fas fa-times"></i>Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="info-card">
+            <h5 class="info-title">
+                <i class="fas fa-info-circle"></i>
+                Hướng dẫn
+            </h5>
+
+            <div class="alert-info">
+                <h6><i class="fas fa-lightbulb me-2"></i>Lưu ý:</h6>
+                <ul>
+                    <li>Tên danh mục là bắt buộc và phải là duy nhất.</li>
+                    <li>Mô tả giúp làm rõ nội dung danh mục.</li>
+                    <li>Việc thay đổi tên danh mục có thể ảnh hưởng đến các sản phẩm trong danh mục.</li>
+                    <li>Thay đổi sẽ được áp dụng ngay lập tức.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function updatePreview() {
+            const name = document.querySelector('input[name="Name"]').value;
+            const description = document.querySelector('textarea[name="Description"]').value;
+
+            // Update preview name
+            const previewName = document.getElementById('previewName');
+            previewName.textContent = name || 'Tên danh mục';
+
+            // Update preview description
+            const previewDescription = document.getElementById('previewDescription');
+            previewDescription.textContent = description || 'Mô tả danh mục';
+        }
+
+        // Animate form on load
+        document.addEventListener('DOMContentLoaded', function () {
+            const formCard = document.querySelector('.form-card');
+            const infoCard = document.querySelector('.info-card');
+
+            formCard.style.opacity = '0';
+            formCard.style.transform = 'translateY(20px)';
+            formCard.style.transition = 'all 0.6s ease';
+
+            infoCard.style.opacity = '0';
+            infoCard.style.transform = 'translateY(20px)';
+            infoCard.style.transition = 'all 0.6s ease 0.2s';
+
+            setTimeout(() => {
+                formCard.style.opacity = '1';
+                formCard.style.transform = 'translateY(0)';
+            }, 100);
+
+            setTimeout(() => {
+                infoCard.style.opacity = '1';
+                infoCard.style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+}

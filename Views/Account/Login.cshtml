@@ -1,0 +1,106 @@
+﻿@using ProductManagement.Models
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "_Layout";
+}
+<div class="auth-page">
+    <div class="auth-left">
+        <div class="auth-form-container">
+            <div class="auth-logo">
+                <i class="fas fa-store text-primary me-2" style="font-size: 1.75rem; color: var(--primary-color);"></i>
+                <h1>Product Management</h1>
+            </div>
+
+            <div class="auth-welcome">
+                <h2>Chào mừng trở lại</h2>
+                <p>Vui lòng đăng nhập để tiếp tục sử dụng hệ thống</p>
+            </div>
+
+            <form asp-action="Login" method="post">
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <div class="form-group">
+                    <label asp-for="Email">Email</label>
+                    <div class="form-control-wrapper">
+                        <input asp-for="Email" class="form-control" placeholder="Nhập email của bạn" />
+                        <i class="fas fa-envelope form-control-icon"></i>
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password">Mật khẩu</label>
+                    <div class="form-control-wrapper">
+                        <input asp-for="Password" class="form-control" type="password" placeholder="Nhập mật khẩu" />
+                        <i class="fas fa-lock form-control-icon"></i>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-check">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label">Ghi nhớ đăng nhập</label>
+                    <a asp-action="ForgotPassword" class="forgot-password">Quên mật khẩu?</a>
+                </div>
+
+                <button type="submit" class="btn-auth btn-primary-gradient">
+                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>hoặc</span>
+            </div>
+
+            <div class="auth-footer">
+                <p>Bạn chưa có tài khoản? <a asp-action="Register">Đăng ký ngay</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-right">
+        <div class="auth-right-content">
+            <h2>Hệ thống quản lý sản phẩm</h2>
+            <p>Nền tảng quản lý sản phẩm và bán hàng trực tuyến hiện đại, giúp doanh nghiệp của bạn phát triển nhanh
+                chóng và hiệu quả.</p>
+
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Phân tích dữ liệu</h4>
+                    <p>Theo dõi và phân tích dữ liệu bán hàng theo thời gian thực</p>
+                </div>
+
+                <div class="feature">
+                    <i class="fas fa-box"></i>
+                    <h4>Quản lý kho hàng</h4>
+                    <p>Kiểm soát tồn kho và tự động cập nhật sau mỗi giao dịch</p>
+                </div>
+
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h4>Quản lý khách hàng</h4>
+                    <p>Xây dựng cơ sở dữ liệu khách hàng và phân tích hành vi</p>
+                </div>
+
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>Trải nghiệm đa nền tảng</h4>
+                    <p>Truy cập hệ thống từ mọi thiết bị với giao diện tối ưu</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/main/Account/login.css" />
+}

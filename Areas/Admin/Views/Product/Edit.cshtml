@@ -1,0 +1,324 @@
+@model EditProductViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/Admin/Product/edit.css" />
+}
+
+<div class="edit-product-header">
+    <div class="d-flex justify-content-between align-items-start flex-wrap">
+        <div>
+            <h1 class="edit-title">
+                <i class="fas fa-edit"></i>
+                <span>@Model.ProductName</span>
+            </h1>
+            <p class="edit-subtitle">Cập nhật thông tin sản phẩm</p>
+        </div>
+        <div class="header-actions">
+            <a asp-action="Index" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                Quay lại danh sách
+            </a>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn-details">
+                <i class="fas fa-info-circle"></i>
+                Xem chi tiết
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="form-card">
+            <h2 class="form-section-title">
+                <i class="fas fa-edit"></i>
+                Chỉnh sửa thông tin
+            </h2>
+
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="CurrentImageUrl" />
+
+                <div class="form-group">
+                    <label asp-for="ProductName" class="form-label">
+                        <i class="fas fa-tag"></i>
+                        Tên sản phẩm <span class="required-asterisk">*</span>
+                    </label>
+                    <input asp-for="ProductName" class="form-control" placeholder="Nhập tên sản phẩm..." />
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description" class="form-label">
+                        <i class="fas fa-align-left"></i>
+                        Mô tả sản phẩm
+                    </label>
+                    <textarea asp-for="Description" class="form-control"
+                        placeholder="Nhập mô tả chi tiết về sản phẩm..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Price" class="form-label">
+                                <i class="fas fa-dollar-sign"></i>
+                                Giá bán <span class="required-asterisk">*</span>
+                            </label>
+                            <input asp-for="Price" class="form-control" type="number" step="1000" min="0"
+                                placeholder="0" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CategoryId" class="form-label">
+                                <i class="fas fa-folder"></i>
+                                Danh mục <span class="required-asterisk">*</span>
+                            </label>
+                            <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                                <option value="">-- Chọn danh mục sản phẩm --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-image"></i>
+                        Hình ảnh sản phẩm
+                    </label>
+
+                    @if (!string.IsNullOrEmpty(Model.CurrentImageUrl))
+                    {
+                        <div class="current-image-section">
+                            <div class="current-image-title">
+                                <i class="fas fa-image"></i>
+                                Hình ảnh hiện tại
+                            </div>
+                            <div class="current-image-container" id="currentImageContainer">
+                                <img src="@Url.Content(Model.CurrentImageUrl)" alt="Current Product Image"
+                                    class="current-image" id="currentImage" />
+                                <div class="image-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="file-upload-container">
+                        <div class="file-upload-wrapper">
+                            <input asp-for="ImageFile" class="file-upload-input" type="file" accept="image/*"
+                                id="imageInput" />
+                            <label for="imageInput" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt file-upload-icon"></i>
+                                <div>
+                                    <div class="file-upload-text">Chọn hình ảnh mới</div>
+                                    <div class="file-upload-hint">để thay thế hình ảnh hiện tại</div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="file-upload-hint">
+                            Định dạng: JPG, PNG, GIF. Kích thước tối đa: 5MB
+                        </div>
+                        <span asp-validation-for="ImageFile" class="text-danger"></span>
+
+                        <div id="newImagePreviewContainer" class="new-image-preview-container">
+                            <div class="preview-label">
+                                <i class="fas fa-eye"></i>
+                                Xem trước hình ảnh mới
+                            </div>
+                            <img id="newImagePreview" class="new-image-preview" src="#"
+                                alt="New Product Image Preview" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-update">
+                        <i class="fas fa-save"></i>
+                        Cập nhật sản phẩm
+                    </button>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn-cancel">
+                        <i class="fas fa-times"></i>
+                        Hủy bỏ
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="guide-card">
+            <h3 class="guide-title">
+                <i class="fas fa-info-circle"></i>
+                Hướng dẫn chỉnh sửa
+            </h3>
+
+            <div class="guide-alert">
+                <h6><i class="fas fa-lightbulb"></i>Lưu ý quan trọng</h6>
+                <ul>
+                    <li>Các trường có dấu (*) là bắt buộc phải điền</li>
+                    <li>Chọn danh mục phù hợp để dễ tìm kiếm</li>
+                    <li>Chỉ chọn hình ảnh mới nếu muốn thay đổi</li>
+                    <li>Hình ảnh mới sẽ thay thế hoàn toàn hình cũ</li>
+                    <li>Kiểm tra kỹ thông tin trước khi lưu</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Animate elements on load
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animate form card
+            const formCard = document.querySelector('.form-card');
+            formCard.style.opacity = '0';
+            formCard.style.transform = 'translateY(20px)';
+            formCard.style.transition = 'all 0.6s ease';
+
+            setTimeout(() => {
+                formCard.style.opacity = '1';
+                formCard.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Animate guide card
+            const guideCard = document.querySelector('.guide-card');
+            guideCard.style.opacity = '0';
+            guideCard.style.transform = 'translateY(20px)';
+            guideCard.style.transition = 'all 0.6s ease 0.2s';
+
+            setTimeout(() => {
+                guideCard.style.opacity = '1';
+                guideCard.style.transform = 'translateY(0)';
+            }, 300);
+        });
+
+        // Image preview functionality
+        function previewImage(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            const newImagePreview = document.getElementById('newImagePreview');
+            const newImagePreviewContainer = document.getElementById('newImagePreviewContainer');
+            const currentImageContainer = document.getElementById('currentImageContainer');
+            const uploadLabel = document.querySelector('.file-upload-label');
+
+            if (file) {
+                // Validate file size (5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File quá lớn! Vui lòng chọn file nhỏ hơn 5MB.');
+                    event.target.value = '';
+                    return;
+                }
+
+                // Validate file type
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Định dạng file không được hỗ trợ! Vui lòng chọn file JPG, PNG hoặc GIF.');
+                    event.target.value = '';
+                    return;
+                }
+
+                reader.onload = function (e) {
+                    newImagePreview.src = e.target.result;
+                    newImagePreviewContainer.style.display = 'block';
+
+                    // Hide current image
+                    if (currentImageContainer) {
+                        currentImageContainer.style.opacity = '0.5';
+                    }
+
+                    // Update upload label
+                    uploadLabel.innerHTML = `
+                                    <i class="fas fa-check-circle file-upload-icon" style="color: #8b5cf6;"></i>
+                                    <div>
+                                        <div class="file-upload-text" style="color: #8b5cf6;">Đã chọn: ${file.name}</div>
+                                        <div class="file-upload-hint">Nhấp để thay đổi hình ảnh</div>
+                                    </div>
+                                `;
+                    uploadLabel.style.borderColor = '#8b5cf6';
+                    uploadLabel.style.background = 'rgba(139, 92, 246, 0.1)';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                newImagePreview.src = '#';
+                newImagePreviewContainer.style.display = 'none';
+
+                // Show current image
+                if (currentImageContainer) {
+                    currentImageContainer.style.opacity = '1';
+                }
+
+                // Reset upload label
+                uploadLabel.innerHTML = `
+                                <i class="fas fa-cloud-upload-alt file-upload-icon"></i>
+                                <div>
+                                    <div class="file-upload-text">Chọn hình ảnh mới</div>
+                                    <div class="file-upload-hint">để thay thế hình ảnh hiện tại</div>
+                                </div>
+                            `;
+                uploadLabel.style.borderColor = '';
+                uploadLabel.style.background = '';
+            }
+        }
+
+        // Add event listener
+        document.getElementById('imageInput').addEventListener('change', previewImage);
+
+        // Current image zoom functionality
+        const currentImage = document.getElementById('currentImage');
+        if (currentImage) {
+            currentImage.addEventListener('click', function () {
+                // Create modal for image zoom
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                                position: fixed;
+                                top: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 100%;
+                                background: rgba(0, 0, 0, 0.9);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                z-index: 9999;
+                                cursor: pointer;
+                            `;
+
+                const zoomedImage = document.createElement('img');
+                zoomedImage.src = this.src;
+                zoomedImage.alt = this.alt;
+                zoomedImage.style.cssText = `
+                                max-width: 90%;
+                                max-height: 90%;
+                                object-fit: contain;
+                                border-radius: 12px;
+                                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+                            `;
+
+                modal.appendChild(zoomedImage);
+                document.body.appendChild(modal);
+
+                modal.addEventListener('click', function () {
+                    document.body.removeChild(modal);
+                });
+            });
+        }
+
+        // Form validation enhancement
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function (e) {
+            const submitBtn = document.querySelector('.btn-update');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang cập nhật...';
+            submitBtn.disabled = true;
+        });
+    </script>
+}

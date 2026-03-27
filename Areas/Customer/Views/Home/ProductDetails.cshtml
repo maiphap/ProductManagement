@@ -1,0 +1,145 @@
+@model Product
+@{
+    ViewData["Title"] = Model.ProductName;
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/Customer/Home/productDetail.css" />
+}
+<div class="product-detail-container">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-area="Customer" asp-controller="Home" asp-action="Index">
+                        <i class="fas fa-home me-1"></i>Trang chủ
+                    </a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-area="Customer" asp-controller="Home" asp-action="Index"
+                        asp-route-categoryFilter="@Model.CategoryId">
+                        @Model.Category?.Name
+                    </a>
+                </li>
+                <li class="breadcrumb-item active">@Model.ProductName</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <!-- Product Image -->
+            <div class="col-lg-6 mb-4">
+                <div class="product-image-container">
+                    @if (!string.IsNullOrEmpty(Model.ImgUrl))
+                    {
+                        <img src="@Model.ImgUrl" alt="@Model.ProductName" />
+                    }
+                    else
+                    {
+                        <div class="no-image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <p>Không có hình ảnh</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-6">
+                <div class="product-info-card">
+                    <h1 class="product-title">@Model.ProductName</h1>
+
+                    <div class="product-price">@Model.Price.ToString("C0")</div>
+
+                    <div class="product-section">
+                        <h5>
+                            <i class="fas fa-align-left"></i>
+                            Mô tả sản phẩm
+                        </h5>
+                        <p>@(Model.Description ?? "Chưa có mô tả cho sản phẩm này.")</p>
+                    </div>
+
+                    <div class="product-section">
+                        <h5>
+                            <i class="fas fa-tags"></i>
+                            Danh mục
+                        </h5>
+                        <p>@(Model.Category?.Name ?? "Chưa phân loại")</p>
+                    </div>
+
+                    <form asp-area="Customer" asp-controller="Cart" asp-action="AddToCart" method="post">
+                        <input type="hidden" name="productId" value="@Model.Id" />
+
+                        <div class="quantity-selector">
+                            <button type="button" class="quantity-btn" onclick="decrementQuantity()">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="quantity-input" id="quantity" name="quantity" value="1" min="1"
+                                max="99" readonly>
+                            <button type="button" class="quantity-btn" onclick="incrementQuantity()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <button type="submit" class="add-to-cart-btn">
+                            <i class="fas fa-cart-plus me-2"></i>Thêm vào giỏ hàng
+                        </button>
+                    </form>
+
+                    <div class="product-meta">
+                        <p class="text-muted">
+                            <i class="fas fa-clock me-1"></i>
+                            Cập nhật: @Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm")
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function incrementQuantity() {
+            var input = document.getElementById('quantity');
+            var value = parseInt(input.value);
+            if (value < 99) {
+                input.value = value + 1;
+            }
+        }
+
+        function decrementQuantity() {
+            var input = document.getElementById('quantity');
+            var value = parseInt(input.value);
+            if (value > 1) {
+                input.value = value - 1;
+            }
+        }
+
+        // Add animation when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            const productCard = document.querySelector('.product-info-card');
+            const imageContainer = document.querySelector('.product-image-container');
+
+            // Animate elements on load
+            setTimeout(() => {
+                productCard.style.transform = 'translateY(0)';
+                productCard.style.opacity = '1';
+            }, 200);
+
+            setTimeout(() => {
+                imageContainer.style.transform = 'translateY(0)';
+                imageContainer.style.opacity = '1';
+            }, 400);
+        });
+
+        // Initial state for animations
+        document.querySelector('.product-info-card').style.transform = 'translateY(20px)';
+        document.querySelector('.product-info-card').style.opacity = '0';
+        document.querySelector('.product-info-card').style.transition = 'all 0.6s ease';
+
+        document.querySelector('.product-image-container').style.transform = 'translateY(20px)';
+        document.querySelector('.product-image-container').style.opacity = '0';
+        document.querySelector('.product-image-container').style.transition = 'all 0.6s ease';
+    </script>
+}

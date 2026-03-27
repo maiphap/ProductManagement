@@ -1,0 +1,259 @@
+@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Admin/Product/details.css" />
+}
+
+<div class="product-details-header">
+    <div class="d-flex justify-content-between align-items-start flex-wrap">
+        <div>
+            <h1 class="details-title">
+                <i class="fas fa-box-open"></i>
+                <span>@Model.ProductName</span>
+            </h1>
+            <p class="details-subtitle">Thông tin chi tiết về sản phẩm</p>
+        </div>
+        <div class="header-actions">
+            <a asp-action="Index" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                Quay lại danh sách
+            </a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-edit">
+                <i class="fas fa-edit"></i>
+                Chỉnh sửa
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="product-content">
+    <!-- Product Information -->
+    <div class="product-info-card">
+        <!-- Basic Information -->
+        <div class="info-section">
+            <h3 class="section-title">
+                <i class="fas fa-info-circle"></i>
+                Thông tin cơ bản
+            </h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Mã sản phẩm</div>
+                        <div class="info-value">#@Model.Id.ToString("D6")</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Tên sản phẩm</div>
+                        <div class="info-value">@Model.ProductName</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Giá bán</div>
+                        <div class="info-value price-value">@Model.Price.ToString("C0")</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-folder"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Danh mục</div>
+                        <div class="info-value">@Model.CategoryName</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description -->
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <div class="info-section">
+                <h3 class="section-title">
+                    <i class="fas fa-align-left"></i>
+                    Mô tả sản phẩm
+                </h3>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-file-text"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-value description-value">@Model.Description</div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Metadata -->
+        <div class="metadata-section">
+            <h3 class="section-title">
+                <i class="fas fa-clock"></i>
+                Thông tin hệ thống
+            </h3>
+            <div class="metadata-grid">
+                <div class="metadata-item">
+                    <div class="metadata-label">Ngày tạo</div>
+                    <div class="metadata-value">@Model.CreatedAt.AddHours(7).ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+                <div class="metadata-item">
+                    <div class="metadata-label">Cập nhật lần cuối</div>
+                    <div class="metadata-value">
+                        @(Model.UpdatedAt == default(DateTime) ? "Chưa cập nhật" : Model.UpdatedAt.AddHours(7).ToString("dd/MM/yyyy HH:mm"))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Image -->
+    <div class="product-image-card">
+        <h3 class="image-section-title">
+            <i class="fas fa-image"></i>
+            Hình ảnh sản phẩm
+        </h3>
+        <div class="product-image-container">
+            @if (!string.IsNullOrEmpty(Model.ImgUrl))
+            {
+                <img src="@Url.Content(Model.ImgUrl)" alt="@Model.ProductName" class="product-image" />
+                <div class="image-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            }
+            else
+            {
+                <div class="no-image">
+                    <i class="fas fa-image"></i>
+                    <p>Chưa có hình ảnh</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="actions-card">
+    <h3 class="actions-title">
+        <i class="fas fa-exclamation-triangle"></i>
+        Thao tác nguy hiểm
+    </h3>
+    <div class="delete-warning">
+        <i class="fas fa-warning"></i>
+        Hành động này không thể hoàn tác. Sản phẩm sẽ bị xóa vĩnh viễn khỏi hệ thống.
+    </div>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline">
+        <button type="submit" class="btn-delete" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này không? Hành động này không thể hoàn tác!');">
+            <i class="fas fa-trash-alt"></i>
+            Xóa sản phẩm vĩnh viễn
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+<script>
+    // Animate elements on load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate product info card
+        const infoCard = document.querySelector('.product-info-card');
+        infoCard.style.opacity = '0';
+        infoCard.style.transform = 'translateY(20px)';
+        infoCard.style.transition = 'all 0.6s ease';
+        
+        setTimeout(() => {
+            infoCard.style.opacity = '1';
+            infoCard.style.transform = 'translateY(0)';
+        }, 100);
+        
+        // Animate image card
+        const imageCard = document.querySelector('.product-image-card');
+        imageCard.style.opacity = '0';
+        imageCard.style.transform = 'translateY(20px)';
+        imageCard.style.transition = 'all 0.6s ease 0.2s';
+        
+        setTimeout(() => {
+            imageCard.style.opacity = '1';
+            imageCard.style.transform = 'translateY(0)';
+        }, 300);
+        
+        // Animate actions card
+        const actionsCard = document.querySelector('.actions-card');
+        actionsCard.style.opacity = '0';
+        actionsCard.style.transform = 'translateY(20px)';
+        actionsCard.style.transition = 'all 0.6s ease 0.4s';
+        
+        setTimeout(() => {
+            actionsCard.style.opacity = '1';
+            actionsCard.style.transform = 'translateY(0)';
+        }, 500);
+        
+        // Animate info items
+        const infoItems = document.querySelectorAll('.info-item');
+        infoItems.forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-20px)';
+            item.style.transition = `all 0.4s ease ${0.6 + (index * 0.1)}s`;
+            
+            setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateX(0)';
+            }, 600 + (index * 100));
+        });
+        
+        // Image zoom functionality
+        const productImage = document.querySelector('.product-image');
+        if (productImage) {
+            productImage.addEventListener('click', function() {
+                // Create modal for image zoom
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                    cursor: pointer;
+                `;
+                
+                const zoomedImage = document.createElement('img');
+                zoomedImage.src = this.src;
+                zoomedImage.alt = this.alt;
+                zoomedImage.style.cssText = `
+                    max-width: 90%;
+                    max-height: 90%;
+                    object-fit: contain;
+                    border-radius: 12px;
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+                `;
+                
+                modal.appendChild(zoomedImage);
+                document.body.appendChild(modal);
+                
+                modal.addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                });
+            });
+        }
+    });
+</script>
+}

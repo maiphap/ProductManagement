@@ -1,0 +1,304 @@
+﻿@model CreateProductViewModel
+@{
+    ViewData["Title"] = "Thêm sản phẩm mới";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/Admin/Product/create.css" />
+}
+
+<div class="create-product-header">
+    <div class="d-flex justify-content-between align-items-start flex-wrap">
+        <div>
+            <h1 class="create-title">
+                <i class="fas fa-plus-circle"></i>
+                Thêm sản phẩm mới
+            </h1>
+            <p class="create-subtitle">Tạo sản phẩm mới cho cửa hàng của bạn</p>
+        </div>
+        <a asp-action="Index" class="btn-back">
+            <i class="fas fa-arrow-left"></i>
+            Quay lại danh sách
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="form-card">
+            <h2 class="form-section-title">
+                <i class="fas fa-edit"></i>
+                Thông tin sản phẩm
+            </h2>
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label asp-for="ProductName" class="form-label">
+                        <i class="fas fa-tag"></i>
+                        Tên sản phẩm <span class="required-asterisk">*</span>
+                    </label>
+                    <input asp-for="ProductName" class="form-control" placeholder="Nhập tên sản phẩm..." />
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description" class="form-label">
+                        <i class="fas fa-align-left"></i>
+                        Mô tả sản phẩm
+                    </label>
+                    <textarea asp-for="Description" class="form-control"
+                        placeholder="Nhập mô tả chi tiết về sản phẩm..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Price" class="form-label">
+                                <i class="fas fa-dollar-sign"></i>
+                                Giá bán <span class="required-asterisk">*</span>
+                            </label>
+                            <div class="input-group">
+                                <input asp-for="Price" class="form-control" type="number" step="1000" min="0"
+                                    placeholder="0" />
+                                <span class="input-group-text">VNĐ</span>
+                            </div>
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CategoryId" class="form-label">
+                                <i class="fas fa-folder"></i>
+                                Danh mục <span class="required-asterisk">*</span>
+                            </label>
+                            <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                                <option value="">-- Chọn danh mục sản phẩm --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-image"></i>
+                        Hình ảnh sản phẩm
+                    </label>
+                    <div class="file-upload-container">
+                        <div class="file-upload-wrapper">
+                            <input asp-for="ImageFile" class="file-upload-input" type="file" accept="image/*"
+                                id="imageUpload" />
+                            <label for="imageUpload" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt file-upload-icon"></i>
+                                <div>
+                                    <div class="file-upload-text">Nhấp để chọn hình ảnh</div>
+                                    <div class="file-upload-hint">hoặc kéo thả file vào đây</div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="file-upload-hint">
+                            Định dạng: JPG, PNG, GIF. Kích thước tối đa: 5MB
+                        </div>
+                        <span asp-validation-for="ImageFile" class="text-danger"></span>
+
+                        <div id="imagePreviewContainer" class="image-preview-container">
+                            <div class="preview-label">
+                                <i class="fas fa-eye"></i>
+                                Xem trước hình ảnh
+                            </div>
+                            <img id="imagePreview" class="image-preview" src="#" alt="Xem trước ảnh" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-create">
+                        <i class="fas fa-save"></i>
+                        Tạo sản phẩm
+                    </button>
+                    <a asp-action="Index" class="btn-cancel">
+                        <i class="fas fa-times"></i>
+                        Hủy bỏ
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="guide-card">
+            <h3 class="guide-title">
+                <i class="fas fa-info-circle"></i>
+                Hướng dẫn
+            </h3>
+
+            <div class="guide-section">
+                <div class="guide-alert">
+                    <h6><i class="fas fa-lightbulb"></i>Lưu ý quan trọng</h6>
+                    <ul>
+                        <li>Tên sản phẩm nên rõ ràng, dễ hiểu và thu hút</li>
+                        <li>Mô tả chi tiết giúp khách hàng hiểu rõ sản phẩm</li>
+                        <li>Giá bán phải lớn hơn 0 và hợp lý</li>
+                        <li>Chọn đúng danh mục để dễ tìm kiếm</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="guide-section">
+                <div class="guide-alert warning">
+                    <h6><i class="fas fa-camera"></i>Yêu cầu hình ảnh</h6>
+                    <ul>
+                        <li>Định dạng: JPG, PNG, GIF</li>
+                        <li>Kích thước tối đa: 5MB</li>
+                        <li>Tỷ lệ khuyến nghị: 1:1 hoặc 4:3</li>
+                        <li>Hình ảnh nên có chất lượng cao, rõ nét</li>
+                        <li>Nền trắng hoặc trong suốt được ưu tiên</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Animate elements on load
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animate form card
+            const formCard = document.querySelector('.form-card');
+            formCard.style.opacity = '0';
+            formCard.style.transform = 'translateY(20px)';
+            formCard.style.transition = 'all 0.6s ease';
+
+            setTimeout(() => {
+                formCard.style.opacity = '1';
+                formCard.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Animate guide card
+            const guideCard = document.querySelector('.guide-card');
+            guideCard.style.opacity = '0';
+            guideCard.style.transform = 'translateY(20px)';
+            guideCard.style.transition = 'all 0.6s ease 0.2s';
+
+            setTimeout(() => {
+                guideCard.style.opacity = '1';
+                guideCard.style.transform = 'translateY(0)';
+            }, 300);
+        });
+
+        // Image preview functionality
+        document.getElementById('imageUpload').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            const preview = document.getElementById('imagePreview');
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const uploadLabel = document.querySelector('.file-upload-label');
+
+            if (file) {
+                // Validate file size (5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File quá lớn! Vui lòng chọn file nhỏ hơn 5MB.');
+                    this.value = '';
+                    return;
+                }
+
+                // Validate file type
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Định dạng file không được hỗ trợ! Vui lòng chọn file JPG, PNG hoặc GIF.');
+                    this.value = '';
+                    return;
+                }
+
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    previewContainer.style.display = 'block';
+
+                    // Update upload label
+                    uploadLabel.innerHTML = `
+                                <i class="fas fa-check-circle file-upload-icon" style="color: #10b981;"></i>
+                                <div>
+                                    <div class="file-upload-text" style="color: #10b981;">Đã chọn: ${file.name}</div>
+                                    <div class="file-upload-hint">Nhấp để thay đổi hình ảnh</div>
+                                </div>
+                            `;
+                    uploadLabel.style.borderColor = '#10b981';
+                    uploadLabel.style.background = 'rgba(16, 185, 129, 0.1)';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '#';
+                previewContainer.style.display = 'none';
+
+                // Reset upload label
+                uploadLabel.innerHTML = `
+                            <i class="fas fa-cloud-upload-alt file-upload-icon"></i>
+                            <div>
+                                <div class="file-upload-text">Nhấp để chọn hình ảnh</div>
+                                <div class="file-upload-hint">hoặc kéo thả file vào đây</div>
+                            </div>
+                        `;
+                uploadLabel.style.borderColor = '';
+                uploadLabel.style.background = '';
+            }
+        });
+
+        // Drag and drop functionality
+        const uploadLabel = document.querySelector('.file-upload-label');
+        const fileInput = document.getElementById('imageUpload');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadLabel.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadLabel.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadLabel.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            uploadLabel.style.borderColor = '#10b981';
+            uploadLabel.style.background = 'rgba(16, 185, 129, 0.1)';
+            uploadLabel.style.transform = 'scale(1.02)';
+        }
+
+        function unhighlight(e) {
+            uploadLabel.style.borderColor = '';
+            uploadLabel.style.background = '';
+            uploadLabel.style.transform = '';
+        }
+
+        uploadLabel.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+
+            if (files.length > 0) {
+                fileInput.files = files;
+                fileInput.dispatchEvent(new Event('change'));
+            }
+        }
+
+        // Form validation enhancement
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function (e) {
+            const submitBtn = document.querySelector('.btn-create');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang tạo sản phẩm...';
+            submitBtn.disabled = true;
+        });
+    </script>
+}
